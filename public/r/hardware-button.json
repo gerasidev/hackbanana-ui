@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hardware-button",
+  "title": "Hardware Button",
+  "description": "Hackbanana neo-brutalist button with rounded and sharp variants.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "src/lib/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "lib/cn.ts"
+    },
+    {
+      "path": "src/components/hardware/hardware-button.tsx",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport const hardwareButtonVariants = cva(\n  \"inline-flex shrink-0 items-center justify-center gap-2 border border-[var(--hb-line)] px-4 font-black uppercase tracking-[0.12em] text-[var(--hb-ink)] outline-none transition focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n  {\n    variants: {\n      variant: {\n        primary: \"bg-[var(--hb-yellow)] shadow-[var(--hb-shadow-hard)] hover:bg-[var(--hb-yellow-hover)]\",\n        secondary: \"bg-white shadow-[3px_3px_0_rgba(0,0,0,0.18)] hover:bg-[var(--hb-paper-muted)]\",\n        quiet: \"border-transparent bg-transparent px-2 shadow-none underline decoration-2 underline-offset-4 hover:text-black/60\",\n        dark: \"bg-black text-white shadow-[var(--hb-shadow-hard)] hover:bg-zinc-800\",\n        profile: \"bg-white text-black shadow-[2px_2px_0_rgba(0,0,0,0.18)] hover:-translate-y-0.5 hover:bg-zinc-100\",\n        commerce: \"bg-black text-white shadow-[2px_2px_0_rgba(0,0,0,0.18)] hover:-translate-y-0.5 hover:bg-zinc-800\",\n      },\n      size: {\n        sm: \"h-9 text-[11px]\",\n        md: \"h-11 text-xs\",\n        lg: \"h-12 px-5 text-sm\",\n        profile: \"px-4 py-2.5 text-sm font-bold\",\n      },\n      shape: {\n        rounded: \"rounded-[8px]\",\n        sharp: \"rounded-none\",\n        square: \"rounded-[2px]\",\n      },\n    },\n    defaultVariants: {\n      variant: \"primary\",\n      size: \"md\",\n      shape: \"rounded\",\n    },\n  },\n);\n\ntype HardwareButtonBaseProps = VariantProps<typeof hardwareButtonVariants> & {\n  as?: \"button\" | \"a\";\n};\n\nexport type HardwareButtonProps = HardwareButtonBaseProps &\n  (\n    | React.ButtonHTMLAttributes<HTMLButtonElement>\n    | React.AnchorHTMLAttributes<HTMLAnchorElement>\n  );\n\nexport function HardwareButton({\n  as = \"button\",\n  className,\n  variant,\n  size,\n  shape,\n  ...props\n}: HardwareButtonProps) {\n  const classes = cn(hardwareButtonVariants({ variant, size, shape, className }));\n\n  if (as === \"a\") {\n    return <a className={classes} {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)} />;\n  }\n\n  return <button className={classes} {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)} />;\n}\n",
+      "type": "registry:ui",
+      "target": "components/hardware/hardware-button.tsx"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "hb-ink": "#111111",
+      "hb-line": "#111111",
+      "hb-yellow": "#f6d94a",
+      "hb-yellow-hover": "#efd044",
+      "hb-paper-muted": "#f7f4ef",
+      "hb-shadow-hard": "3px 3px 0 #111111"
+    }
+  },
+  "type": "registry:ui"
+}

@@ -1,0 +1,271 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "hackbanana",
+  "homepage": "https://hackbanana-ui.vercel.app",
+  "items": [
+    {
+      "name": "hackbanana-theme",
+      "type": "registry:theme",
+      "title": "Hackbanana UI Theme",
+      "description": "Hackbanana UI neo-brutalist theme tokens for shadcn/ui projects.",
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Inter\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+          "font-mono": "\"JetBrains Mono\", \"Fira Code\", \"SFMono-Regular\", Menlo, Consolas, monospace"
+        },
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.129 0.042 264.695)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.129 0.042 264.695)",
+          "primary": "oklch(0.208 0.042 265.755)",
+          "primary-foreground": "oklch(0.984 0.003 247.858)",
+          "secondary": "oklch(0.968 0.007 247.896)",
+          "secondary-foreground": "oklch(0.208 0.042 265.755)",
+          "muted": "oklch(0.968 0.007 247.896)",
+          "muted-foreground": "oklch(0.554 0.046 257.417)",
+          "accent": "oklch(0.968 0.007 247.896)",
+          "accent-foreground": "oklch(0.208 0.042 265.755)",
+          "destructive": "oklch(0.577 0.245 27.325)",
+          "border": "oklch(0.929 0.013 255.508)",
+          "input": "oklch(0.929 0.013 255.508)",
+          "ring": "oklch(0.704 0.04 256.788)",
+          "radius": "0.625rem",
+          "hb-paper": "#fbfaf4",
+          "hb-paper-muted": "#f7f4ef",
+          "hb-ink": "#111111",
+          "hb-line": "#111111",
+          "hb-yellow": "#f6d94a",
+          "hb-yellow-hover": "#efd044",
+          "hb-shadow-hard": "3px 3px 0 #111111",
+          "hb-shadow-card": "5px 5px 0 rgba(0, 0, 0, 0.18)"
+        },
+        "dark": {
+          "background": "oklch(0.129 0.042 264.695)",
+          "foreground": "oklch(0.984 0.003 247.858)",
+          "card": "oklch(0.208 0.042 265.755)",
+          "card-foreground": "oklch(0.984 0.003 247.858)",
+          "primary": "oklch(0.929 0.013 255.508)",
+          "primary-foreground": "oklch(0.208 0.042 265.755)",
+          "secondary": "oklch(0.279 0.041 260.031)",
+          "secondary-foreground": "oklch(0.984 0.003 247.858)",
+          "muted": "oklch(0.279 0.041 260.031)",
+          "muted-foreground": "oklch(0.704 0.04 256.788)",
+          "accent": "oklch(0.279 0.041 260.031)",
+          "accent-foreground": "oklch(0.984 0.003 247.858)",
+          "destructive": "oklch(0.704 0.191 22.216)",
+          "border": "oklch(1 0 0 / 10%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.551 0.027 264.364)",
+          "radius": "0.625rem",
+          "hb-paper": "#fbfaf4",
+          "hb-paper-muted": "#f7f4ef",
+          "hb-ink": "#111111",
+          "hb-line": "#111111",
+          "hb-yellow": "#f6d94a",
+          "hb-yellow-hover": "#efd044",
+          "hb-shadow-hard": "3px 3px 0 #111111",
+          "hb-shadow-card": "5px 5px 0 rgba(0, 0, 0, 0.18)"
+        }
+      }
+    },
+    {
+      "name": "cn",
+      "type": "registry:lib",
+      "title": "Class Name Utility",
+      "description": "clsx plus tailwind-merge helper used by Hackbanana components.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:lib",
+          "target": "lib/cn.ts"
+        }
+      ]
+    },
+    {
+      "name": "hardware-button",
+      "type": "registry:ui",
+      "title": "Hardware Button",
+      "description": "Hackbanana neo-brutalist button with rounded and sharp variants.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:lib",
+          "target": "lib/cn.ts"
+        },
+        {
+          "path": "src/components/hardware/hardware-button.tsx",
+          "type": "registry:ui",
+          "target": "components/hardware/hardware-button.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hb-ink": "#111111",
+          "hb-line": "#111111",
+          "hb-yellow": "#f6d94a",
+          "hb-yellow-hover": "#efd044",
+          "hb-paper-muted": "#f7f4ef",
+          "hb-shadow-hard": "3px 3px 0 #111111"
+        }
+      }
+    },
+    {
+      "name": "hardware-card",
+      "type": "registry:ui",
+      "title": "Hardware Card",
+      "description": "Hackbanana card primitives with default, panel, detail, rounded, sharp, and square variants.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:lib",
+          "target": "lib/cn.ts"
+        },
+        {
+          "path": "src/components/hardware/hardware-card.tsx",
+          "type": "registry:ui",
+          "target": "components/hardware/hardware-card.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hb-paper": "#fbfaf4",
+          "hb-paper-muted": "#f7f4ef",
+          "hb-ink": "#111111",
+          "hb-line": "#111111",
+          "hb-shadow-card": "5px 5px 0 rgba(0, 0, 0, 0.18)"
+        }
+      }
+    },
+    {
+      "name": "hardware-badge",
+      "type": "registry:ui",
+      "title": "Hardware Badge",
+      "description": "Compact Hackbanana labels and chips for status, metadata, and filters.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:lib",
+          "target": "lib/cn.ts"
+        },
+        {
+          "path": "src/components/hardware/hardware-badge.tsx",
+          "type": "registry:ui",
+          "target": "components/hardware/hardware-badge.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hb-ink": "#111111",
+          "hb-line": "#111111",
+          "hb-yellow": "#f6d94a",
+          "hb-paper-muted": "#f7f4ef"
+        }
+      }
+    },
+    {
+      "name": "hardware-kit",
+      "type": "registry:block",
+      "title": "Hardware Kit",
+      "description": "Core Hackbanana shadcn theme components: buttons, cards, badges, stats, detail lists, media frames, filters, tables, and RoboMap card.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge", "lucide-react"],
+      "files": [
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:lib",
+          "target": "lib/cn.ts"
+        },
+        {
+          "path": "src/components/hardware/hardware-action-bar.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-action-bar.tsx"
+        },
+        {
+          "path": "src/components/hardware/hardware-badge.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-badge.tsx"
+        },
+        {
+          "path": "src/components/hardware/hardware-button.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-button.tsx"
+        },
+        {
+          "path": "src/components/hardware/hardware-card.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-card.tsx"
+        },
+        {
+          "path": "src/components/hardware/hardware-data-table.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-data-table.tsx"
+        },
+        {
+          "path": "src/components/hardware/hardware-detail-list.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-detail-list.tsx"
+        },
+        {
+          "path": "src/components/hardware/hardware-filter-button.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-filter-button.tsx"
+        },
+        {
+          "path": "src/components/hardware/hardware-media-frame.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-media-frame.tsx"
+        },
+        {
+          "path": "src/components/hardware/hardware-panel.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-panel.tsx"
+        },
+        {
+          "path": "src/components/hardware/hardware-stat.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-stat.tsx"
+        },
+        {
+          "path": "src/components/hardware/robo-map-card.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/robo-map-card.tsx"
+        },
+        {
+          "path": "src/blocks/hardware-cta-row.tsx",
+          "type": "registry:block",
+          "target": "blocks/hardware-cta-row.tsx"
+        },
+        {
+          "path": "src/blocks/hardware-feature-grid.tsx",
+          "type": "registry:block",
+          "target": "blocks/hardware-feature-grid.tsx"
+        },
+        {
+          "path": "src/blocks/robo-map-filter-bar.tsx",
+          "type": "registry:block",
+          "target": "blocks/robo-map-filter-bar.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Inter\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+          "font-mono": "\"JetBrains Mono\", \"Fira Code\", \"SFMono-Regular\", Menlo, Consolas, monospace"
+        },
+        "light": {
+          "hb-paper": "#fbfaf4",
+          "hb-paper-muted": "#f7f4ef",
+          "hb-ink": "#111111",
+          "hb-line": "#111111",
+          "hb-yellow": "#f6d94a",
+          "hb-yellow-hover": "#efd044",
+          "hb-shadow-hard": "3px 3px 0 #111111",
+          "hb-shadow-card": "5px 5px 0 rgba(0, 0, 0, 0.18)"
+        }
+      }
+    }
+  ]
+}
