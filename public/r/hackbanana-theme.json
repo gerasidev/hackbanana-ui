@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "hackbanana-theme",
   "title": "Hackbanana UI Theme",
-  "description": "Hackbanana UI neo-brutalist theme tokens for shadcn/ui projects.",
+  "description": "Hackbanana UI neo-brutalist theme for shadcn/ui projects.",
   "cssVars": {
     "theme": {
       "font-sans": "\"Inter\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",

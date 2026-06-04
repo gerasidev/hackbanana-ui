@@ -7,7 +7,7 @@
       "name": "hackbanana-theme",
       "type": "registry:theme",
       "title": "Hackbanana UI Theme",
-      "description": "Hackbanana UI neo-brutalist theme tokens for shadcn/ui projects.",
+      "description": "Hackbanana UI neo-brutalist theme for shadcn/ui projects.",
       "cssVars": {
         "theme": {
           "font-sans": "\"Inter\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
@@ -168,10 +168,61 @@
       }
     },
     {
+      "name": "hardware-modal",
+      "type": "registry:ui",
+      "title": "Hardware Modal",
+      "description": "Hackbanana modal shell for project intake, founder, and funding flows.",
+      "dependencies": ["clsx", "tailwind-merge", "lucide-react"],
+      "files": [
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:lib",
+          "target": "lib/cn.ts"
+        },
+        {
+          "path": "src/components/hardware/hardware-modal.tsx",
+          "type": "registry:ui",
+          "target": "components/hardware/hardware-modal.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hb-paper-muted": "#f7f4ef",
+          "hb-yellow": "#f6d94a"
+        }
+      }
+    },
+    {
+      "name": "hardware-hero",
+      "type": "registry:block",
+      "title": "Hardware Hero",
+      "description": "Hackbanana hero block with the hardware.fun pixel tile wave background.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "src/lib/cn.ts",
+          "type": "registry:lib",
+          "target": "lib/cn.ts"
+        },
+        {
+          "path": "src/blocks/hardware-hero.tsx",
+          "type": "registry:block",
+          "target": "blocks/hardware-hero.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hb-paper": "#fbfaf4",
+          "hb-paper-muted": "#f7f4ef",
+          "hb-shadow-card": "5px 5px 0 rgba(0, 0, 0, 0.18)"
+        }
+      }
+    },
+    {
       "name": "hardware-kit",
       "type": "registry:block",
       "title": "Hardware Kit",
-      "description": "Core Hackbanana shadcn theme components: buttons, cards, badges, stats, detail lists, media frames, filters, tables, and RoboMap card.",
+      "description": "Core Hackbanana shadcn theme components: buttons, cards, badges, stats, detail lists, media frames, filters, tables, modal, hero, and RoboMap card.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge", "lucide-react"],
       "files": [
         {
@@ -220,6 +271,11 @@
           "target": "components/hardware/hardware-media-frame.tsx"
         },
         {
+          "path": "src/components/hardware/hardware-modal.tsx",
+          "type": "registry:component",
+          "target": "components/hardware/hardware-modal.tsx"
+        },
+        {
           "path": "src/components/hardware/hardware-panel.tsx",
           "type": "registry:component",
           "target": "components/hardware/hardware-panel.tsx"
@@ -243,6 +299,11 @@
           "path": "src/blocks/hardware-feature-grid.tsx",
           "type": "registry:block",
           "target": "blocks/hardware-feature-grid.tsx"
+        },
+        {
+          "path": "src/blocks/hardware-hero.tsx",
+          "type": "registry:block",
+          "target": "blocks/hardware-hero.tsx"
         },
         {
           "path": "src/blocks/robo-map-filter-bar.tsx",

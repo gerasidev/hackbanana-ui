@@ -1,6 +1,6 @@
 import * as React from "react";
 import { createRoot } from "react-dom/client";
-import { Bot, Code2, Cpu, Hammer, ShieldCheck, Zap } from "lucide-react";
+import { Bot, Code2, Hammer, ShieldCheck } from "lucide-react";
 
 import "../src/styles/theme.css";
 import {
@@ -15,8 +15,9 @@ import {
   HardwareDataTable,
   HardwareDetailList,
   HardwareFeatureGrid,
+  HardwareHero,
+  HardwareModal,
   HardwareStatCard,
-  HardwareStatGrid,
   RoboMapCard,
   RoboMapFilterBar,
   type HardwareDataTableColumn,
@@ -50,145 +51,70 @@ const robotColumns: HardwareDataTableColumn<RobotRow>[] = [
   { id: "price", header: "Price", cell: (row) => row.price, align: "right", className: "font-mono font-black" },
 ];
 
-const cardExamples = [
-  {
-    eyebrow: "01 / card",
-    title: "Default Card",
-    body: "General surface for compact product, funding, and status content.",
-    variant: "default" as const,
-    shape: "rounded" as const,
-  },
-  {
-    eyebrow: "02 / card",
-    title: "Panel Card",
-    body: "Heavy RoboMap-style shell with thicker border and hard black offset shadow.",
-    variant: "panel" as const,
-    shape: "sharp" as const,
-  },
-  {
-    eyebrow: "03 / card",
-    title: "Detail Card",
-    body: "Small technical detail surface for specs, proof rows, notes, and metadata.",
-    variant: "detail" as const,
-    shape: "square" as const,
-  },
-];
-
 function App() {
   const [filter, setFilter] = React.useState("humanoid");
+  const [modalOpen, setModalOpen] = React.useState(false);
 
   return (
     <main className="min-h-screen bg-white px-4 py-8">
       <div className="mx-auto max-w-6xl space-y-8">
-        <section className="hb-hero-gradient rounded-[8px] border border-black p-6 shadow-[var(--hb-shadow-card)]">
-          <HardwareBadge variant="yellow">
-            <Hammer className="h-3.5 w-3.5" />
-            Hackbanana UI
-          </HardwareBadge>
-          <h1 className="mt-5 max-w-3xl text-4xl font-black leading-none tracking-tight text-black md:text-6xl">
-            Hackbanana UI.
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-black/68 md:text-base">
-            A shadcn/ui-based theme and registry with tokens, cards, filters, tables, and hardware-inspired product blocks.
-          </p>
-          <HardwareCtaRow
-            className="mt-6"
-            actions={[
-              { label: "Fund Hardware" },
-              { label: "Join Beta", variant: "secondary" },
-              { label: "How it works", variant: "quiet" },
-            ]}
-          />
-        </section>
+        <HardwareHero
+          badge={
+            <HardwareBadge variant="yellow">
+              <Hammer className="h-3.5 w-3.5" />
+              Hackbanana UI
+            </HardwareBadge>
+          }
+          title="Hackbanana UI."
+          subtitle="A shadcn/ui-based theme and registry with cards, filters, tables, modals, and hardware-inspired product blocks."
+          actions={
+            <HardwareCtaRow
+              actions={[
+                { label: "Fund Hardware" },
+                { label: "Join Beta", variant: "secondary" },
+                { label: "How it works", variant: "quiet" },
+              ]}
+            />
+          }
+          meta="Open Source Business"
+        />
 
-        <HardwareStatGrid>
-          <HardwareStatCard label="Robots" value="18" helper="Editorial and imported profile records." icon={Bot} />
-          <HardwareStatCard label="Open Source" value="7" helper="Projects with public code or build assets." icon={Code2} />
-          <HardwareStatCard label="Compute" value="12" helper="Profiles with compute or power notes." icon={Cpu} />
-          <HardwareStatCard label="Funding" value="$42k" helper="Example hardware pool metric." icon={Zap} />
-        </HardwareStatGrid>
+        <HardwareStatCard
+          className="max-w-sm"
+          label="Robots"
+          value="18"
+          helper="7 open-source profiles and 12 compute/power notes in one compact metric."
+          icon={Bot}
+        />
 
-        <section className="grid gap-4 md:grid-cols-3">
-          {cardExamples.map((item) => (
-            <HardwareCard key={item.title} variant={item.variant} shape={item.shape}>
-              <HardwareCardEyebrow>{item.eyebrow}</HardwareCardEyebrow>
-              <HardwareCardTitle className="mt-2">{item.title}</HardwareCardTitle>
-              <HardwareCardDescription className="mt-3">
-                {item.body}
-              </HardwareCardDescription>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <HardwareBadge variant="white">Open Source</HardwareBadge>
-                <HardwareBadge variant="yellow">DAO</HardwareBadge>
-              </div>
-            </HardwareCard>
-          ))}
-        </section>
-
-        <section className="grid gap-4 md:grid-cols-2">
-          <HardwareCard>
-            <HardwareCardEyebrow>buttons</HardwareCardEyebrow>
-            <HardwareCardTitle className="mt-2">Action Buttons</HardwareCardTitle>
+        <section className="grid gap-4 md:grid-cols-[0.9fr_1.1fr]">
+          <HardwareCard variant="panel" shape="sharp">
+            <HardwareCardEyebrow>profile shell</HardwareCardEyebrow>
+            <HardwareCardTitle className="mt-2">RoboMap detail language</HardwareCardTitle>
             <HardwareCardDescription className="mt-3">
-              Rounded defaults for landing pages, plus sharp RoboMap profile actions.
+              Square panels, hard shadows, compact labels, and non-rounded profile actions pulled from the RoboMap page.
             </HardwareCardDescription>
-            <HardwareActionBar className="mt-5">
-              <HardwareButton>Fund Hardware</HardwareButton>
-              <HardwareButton variant="secondary">Join Beta</HardwareButton>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <HardwareButton shape="sharp" size="profile" variant="primary">
+                Project page
+              </HardwareButton>
               <HardwareButton shape="sharp" size="profile" variant="profile">
                 Website
               </HardwareButton>
               <HardwareButton shape="sharp" size="profile" variant="commerce">
                 Buy / quote
               </HardwareButton>
-            </HardwareActionBar>
-          </HardwareCard>
-
-          <HardwareCard>
-            <HardwareCardEyebrow>badges</HardwareCardEyebrow>
-            <HardwareCardTitle className="mt-2">Labels & Chips</HardwareCardTitle>
-            <HardwareCardDescription className="mt-3">
-              Compact status tags for robot cards, filters, specs, and profile metadata.
-            </HardwareCardDescription>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <HardwareBadge variant="yellow">DAO</HardwareBadge>
-              <HardwareBadge variant="white">Open Source</HardwareBadge>
-              <HardwareBadge variant="dark">Commercial</HardwareBadge>
-              <HardwareBadge variant="muted">Prototype</HardwareBadge>
-              <HardwareBadge variant="outline">Imported JSON</HardwareBadge>
             </div>
           </HardwareCard>
+          <HardwareDetailList
+            items={[
+              { label: "Robot type", value: "Humanoid research platform" },
+              { label: "Availability", value: "Commercial / inquiry" },
+              { label: "Sensors", value: "Depth, LiDAR, IMU, audio" },
+              { label: "Disclosure", value: "Editorial spotlight, not an official affiliation." },
+            ]}
+          />
         </section>
-
-        <HardwareFeatureGrid
-          label={
-            <>
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Block example
-            </>
-          }
-          title="From capital to real hardware"
-          body="A ready-made section block, similar in spirit to shadcn blocks, but themed for robotics and hardware workflows."
-          features={[
-            {
-              eyebrow: "01 / fund",
-              title: "Raise",
-              body: "Use clear CTAs, proof-heavy panels, and hard-edged cards for serious hardware projects.",
-              icon: Hammer,
-            },
-            {
-              eyebrow: "02 / build",
-              title: "Track",
-              body: "Expose milestones, receipts, status, and public progress with dense UI components.",
-              icon: Bot,
-            },
-            {
-              eyebrow: "03 / ship",
-              title: "Publish",
-              body: "Turn project data into reusable cards, lists, filters, and profile blocks.",
-              icon: Code2,
-            },
-          ]}
-        />
 
         <section className="space-y-4">
           <RoboMapFilterBar
@@ -238,34 +164,74 @@ function App() {
           </div>
         </section>
 
-        <section className="grid gap-4 md:grid-cols-[0.9fr_1.1fr]">
-          <HardwareCard variant="panel" shape="sharp">
-            <HardwareCardEyebrow>profile shell</HardwareCardEyebrow>
-            <HardwareCardTitle className="mt-2">RoboMap detail language</HardwareCardTitle>
+        <section className="grid gap-4 md:grid-cols-2">
+          <HardwareCard>
+            <HardwareCardEyebrow>buttons</HardwareCardEyebrow>
+            <HardwareCardTitle className="mt-2">Action Buttons</HardwareCardTitle>
             <HardwareCardDescription className="mt-3">
-              Square panels, hard shadows, compact labels, and non-rounded profile actions pulled from the RoboMap page.
+              Rounded defaults for landing pages, plus sharp RoboMap profile actions.
             </HardwareCardDescription>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <HardwareButton shape="sharp" size="profile" variant="primary">
-                Project page
-              </HardwareButton>
+            <HardwareActionBar className="mt-5">
+              <HardwareButton>Fund Hardware</HardwareButton>
+              <HardwareButton variant="secondary">Join Beta</HardwareButton>
               <HardwareButton shape="sharp" size="profile" variant="profile">
                 Website
               </HardwareButton>
               <HardwareButton shape="sharp" size="profile" variant="commerce">
                 Buy / quote
               </HardwareButton>
+            </HardwareActionBar>
+          </HardwareCard>
+
+          <HardwareCard>
+            <HardwareCardEyebrow>badges</HardwareCardEyebrow>
+            <HardwareCardTitle className="mt-2">Labels & Chips</HardwareCardTitle>
+            <HardwareCardDescription className="mt-3">
+              Compact status tags for robot cards, filters, specs, and profile metadata.
+            </HardwareCardDescription>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <HardwareBadge variant="yellow">DAO</HardwareBadge>
+              <HardwareBadge variant="white">Open Source</HardwareBadge>
+              <HardwareBadge variant="dark">Commercial</HardwareBadge>
+              <HardwareBadge variant="muted">Prototype</HardwareBadge>
+              <HardwareBadge variant="outline">Imported JSON</HardwareBadge>
             </div>
           </HardwareCard>
-          <HardwareDetailList
-            items={[
-              { label: "Robot type", value: "Humanoid research platform" },
-              { label: "Availability", value: "Commercial / inquiry" },
-              { label: "Sensors", value: "Depth, LiDAR, IMU, audio" },
-              { label: "Disclosure", value: "Editorial spotlight, not an official affiliation." },
-            ]}
-          />
         </section>
+
+        <HardwareCard variant="panel">
+          <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <HardwareCardEyebrow>modal</HardwareCardEyebrow>
+              <HardwareCardTitle className="mt-2">Submit project modal</HardwareCardTitle>
+              <HardwareCardDescription className="mt-3">
+                A compact Hackbanana modal shell for founder, funding, and project-intake flows.
+              </HardwareCardDescription>
+            </div>
+            <HardwareButton type="button" onClick={() => setModalOpen(true)}>
+              Open Modal
+            </HardwareButton>
+          </div>
+        </HardwareCard>
+
+        <HardwareFeatureGrid
+          label={
+            <>
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Block example
+            </>
+          }
+          title="From capital to real hardware"
+          body="A focused section block for funding, proving, and publishing real hardware work without repeating the same card pattern."
+          features={[
+            {
+              eyebrow: "01 / workflow",
+              title: "Fund, prove, publish",
+              body: "Use clear CTAs, proof-heavy panels, public milestones, and reusable profile blocks for serious hardware projects.",
+              icon: Hammer,
+            },
+          ]}
+        />
 
         <HardwareActionBar>
           <HardwareButton>Primary</HardwareButton>
@@ -276,6 +242,56 @@ function App() {
             Sharp
           </HardwareButton>
         </HardwareActionBar>
+
+        <HardwareModal
+          open={modalOpen}
+          onOpenChange={setModalOpen}
+          eyebrow="submit project"
+          title="Bring a hardware build into Hackbanana"
+          description="A reusable modal pattern for project intake, founder pitch forms, and funding requests."
+          visual={
+            <div className="space-y-3">
+              <div className="flex h-16 w-16 items-center justify-center rounded-[8px] border border-black bg-[var(--hb-yellow)] shadow-[var(--hb-shadow-hard)]">
+                <ShieldCheck className="h-7 w-7" />
+              </div>
+              <p className="text-[10px] font-black uppercase tracking-[0.18em] text-black/55">Public proof trail</p>
+              <div className="grid gap-2">
+                {["Milestones", "Receipts", "Builder approval"].map((item) => (
+                  <div key={item} className="border border-black bg-[var(--hb-paper-muted)] px-3 py-2 text-xs font-black">
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          }
+          footer={
+            <>
+              <HardwareButton type="button" variant="secondary" onClick={() => setModalOpen(false)}>
+                Close
+              </HardwareButton>
+              <HardwareButton type="button" onClick={() => setModalOpen(false)}>
+                Submit Project
+              </HardwareButton>
+            </>
+          }
+        >
+          <div className="grid gap-3">
+            <label className="grid gap-1.5">
+              <span className="text-[10px] font-black uppercase tracking-[0.18em] text-black/55">Project name</span>
+              <input
+                className="h-12 rounded-[12px] border-2 border-black/15 bg-white px-4 text-sm font-bold outline-none focus:border-black focus:ring-4 focus:ring-[var(--hb-yellow)]/35"
+                placeholder="OpenArm, CNC cell, robot kit..."
+              />
+            </label>
+            <label className="grid gap-1.5">
+              <span className="text-[10px] font-black uppercase tracking-[0.18em] text-black/55">What are you building?</span>
+              <textarea
+                className="min-h-24 resize-none rounded-[12px] border-2 border-black/15 bg-white px-4 py-3 text-sm font-bold leading-6 outline-none focus:border-black focus:ring-4 focus:ring-[var(--hb-yellow)]/35"
+                placeholder="Describe the physical build, prototype, or milestone."
+              />
+            </label>
+          </div>
+        </HardwareModal>
       </div>
     </main>
   );

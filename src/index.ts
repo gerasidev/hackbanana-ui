@@ -70,7 +70,15 @@ export {
   type HardwareFeatureGridProps,
 } from "./blocks/hardware-feature-grid";
 export {
+  HardwareHero,
+  type HardwareHeroProps,
+} from "./blocks/hardware-hero";
+export {
   RoboMapFilterBar,
   type RoboMapFilterBarProps,
   type RoboMapFilterOption,
 } from "./blocks/robo-map-filter-bar";
+export {
+  HardwareModal,
+  type HardwareModalProps,
+} from "./components/hardware/hardware-modal";

@@ -42,7 +42,12 @@ export function HardwareFeatureGrid({
           {body ? <p className="mt-4 max-w-2xl text-sm leading-6 text-black/68 md:text-base">{body}</p> : null}
         </div>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div
+          className={cn(
+            "grid gap-4",
+            features.length === 1 ? "md:grid-cols-1" : features.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3",
+          )}
+        >
           {features.map(({ eyebrow, title: featureTitle, body: featureBody, icon: Icon }) => (
             <HardwareCard key={featureTitle}>
               <HardwareCardHeader>

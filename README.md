@@ -1,63 +1,109 @@
 # Hackbanana UI
 
-Hackbanana UI is a neo-brutalist theme and component registry based on shadcn/ui, with hardware-inspired components and blocks.
+Hackbanana UI is a shadcn-style component registry for hardware, robotics, and launchpad interfaces.
 
-This repo is being shaped as a shadcn theme and block registry, not as a generic independent UI library.
+It contains a Vite preview site and installable registry files. The preview shows the components. The registry lets another app install those components with `shadcn add`.
 
-## What this is
+## What's Included
 
-It has a Vite preview site plus shadcn registry output. After deployment, people can install components into their own shadcn apps with `shadcn add <url>`.
+- `src/components/hardware`: buttons, cards, badges, filters, stats, data tables, detail lists, media frames, modals, and RoboMap cards.
+- `src/blocks`: larger compositions such as the hardware hero, feature grid, CTA row, and RoboMap filter bar.
+- `src/styles/theme.css`: Hackbanana visual styling for the preview and consuming apps.
+- `public/r`: generated registry JSON files served by the deployed site.
 
-The theme keeps three layers separate:
-
-- `src/styles/theme.css`: shadcn-compatible design tokens and Hackbanana brand tokens.
-- `src/components/ui`: base primitives that stay close to shadcn.
-- `src/components/hardware`: themed primitives and product components such as hardware buttons, cards, badges, panels, filters, stats, detail lists, data tables, media frames, and robo map cards.
-- `src/blocks`: ready-made compositions similar to shadcn blocks.
-
-## Registry Usage
-
-In a shadcn project, install from the deployed Vercel URLs:
+## Run Locally
 
 ```bash
-pnpm dlx shadcn@latest add https://hackbanana-ui.vercel.app/r/hackbanana-theme.json
-pnpm dlx shadcn@latest add https://hackbanana-ui.vercel.app/r/hardware-button.json
-pnpm dlx shadcn@latest add https://hackbanana-ui.vercel.app/r/hardware-kit.json
+npm install
+npm run dev
 ```
 
-Local development works the same way while `npm run dev` is running:
-
-```bash
-pnpm dlx shadcn@latest add http://localhost:5173/r/hardware-button.json
-```
-
-Then import installed components from the consuming app:
-
-```tsx
-import { HardwareButton } from "@/components/hardware/hardware-button"
-
-export function Example() {
-  return <HardwareButton>Fund Hardware</HardwareButton>
-}
-```
-
-## Preview Usage
-
-The preview site imports from local source:
-
-```tsx
-import "@hackbanana/theme/styles.css";
-import { HardwareButton, HardwareFeatureGrid, RoboMapCard } from "@hackbanana/theme";
-```
-
-Credit language:
-
-> Built on shadcn/ui primitives with the custom Hackbanana neo-brutalist theme.
+Open `http://localhost:5173`.
 
 ## Build
 
 ```bash
+npm run typecheck
 npm run build
 ```
 
-This runs `shadcn build` first and writes registry files to `public/r`, then Vite copies them to `dist/r` for Vercel.
+`npm run build` runs `shadcn build` first, writes registry files to `public/r`, then builds the Vite site into `dist`.
+
+## Install Components From The Registry
+
+After the site is deployed, install components into another shadcn project:
+
+```bash
+pnpm dlx shadcn@latest add https://hackbanana-ui.vercel.app/r/hackbanana-theme.json
+pnpm dlx shadcn@latest add https://hackbanana-ui.vercel.app/r/hardware-button.json
+pnpm dlx shadcn@latest add https://hackbanana-ui.vercel.app/r/hardware-hero.json
+pnpm dlx shadcn@latest add https://hackbanana-ui.vercel.app/r/hardware-modal.json
+pnpm dlx shadcn@latest add https://hackbanana-ui.vercel.app/r/hardware-kit.json
+```
+
+For local testing while `npm run dev` is running:
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:5173/r/hardware-kit.json
+```
+
+Example import in the consuming app:
+
+```tsx
+import { HardwareButton } from "@/components/hardware/hardware-button";
+
+export function Example() {
+  return <HardwareButton>Fund Hardware</HardwareButton>;
+}
+```
+
+## Deploy To Vercel
+
+1. Push this repo to GitHub.
+
+```bash
+git remote add origin git@github.com:YOUR_USER/hackbanana-ui.git
+git push -u origin main
+```
+
+If `origin` already exists, use:
+
+```bash
+git remote -v
+git push
+```
+
+2. In Vercel, click **New Project**.
+3. Import the GitHub repo.
+4. Use these project settings:
+
+```text
+Framework Preset: Vite
+Root Directory: ./
+Install Command: npm install
+Build Command: npm run build
+Output Directory: dist
+```
+
+5. Deploy.
+
+After the first deploy, Vercel will give you a URL like:
+
+```text
+https://hackbanana-ui.vercel.app
+```
+
+Your registry files should then be available at:
+
+```text
+https://hackbanana-ui.vercel.app/r/registry.json
+https://hackbanana-ui.vercel.app/r/hardware-kit.json
+```
+
+## Deployment Notes
+
+- Every push to the connected GitHub branch creates a new Vercel deployment.
+- Pull requests create preview deployments.
+- If the repo is inside a monorepo, set Vercel's root directory to this package folder instead of `./`.
+- No environment variables are required for the current preview site.
+

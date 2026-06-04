@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hardware-modal",
+  "title": "Hardware Modal",
+  "description": "Hackbanana modal shell for project intake, founder, and funding flows.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/lib/cn.ts",
+      "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:lib",
+      "target": "lib/cn.ts"
+    },
+    {
+      "path": "src/components/hardware/hardware-modal.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { X } from \"lucide-react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport type HardwareModalProps = React.HTMLAttributes<HTMLDivElement> & {\n  open: boolean;\n  onOpenChange: (open: boolean) => void;\n  eyebrow?: React.ReactNode;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  visual?: React.ReactNode;\n  footer?: React.ReactNode;\n};\n\nexport function HardwareModal({\n  open,\n  onOpenChange,\n  eyebrow,\n  title,\n  description,\n  visual,\n  footer,\n  children,\n  className,\n  ...props\n}: HardwareModalProps) {\n  React.useEffect(() => {\n    if (!open) return;\n\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") {\n        onOpenChange(false);\n      }\n    };\n\n    document.addEventListener(\"keydown\", onKeyDown);\n    return () => document.removeEventListener(\"keydown\", onKeyDown);\n  }, [onOpenChange, open]);\n\n  if (!open) {\n    return null;\n  }\n\n  return (\n    <div\n      className=\"fixed inset-0 z-[420] flex items-center justify-center bg-black/55 px-3 py-4 backdrop-blur-[2px]\"\n      onMouseDown={(event) => {\n        if (event.target === event.currentTarget) {\n          onOpenChange(false);\n        }\n      }}\n    >\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\"\n        className={cn(\n          \"relative flex max-h-[min(92vh,780px)] w-full max-w-3xl flex-col overflow-hidden rounded-[18px] border-2 border-black bg-[var(--hb-paper-muted)] text-black shadow-[8px_8px_0_#111]\",\n          className,\n        )}\n        {...props}\n      >\n        <button\n          type=\"button\"\n          onClick={() => onOpenChange(false)}\n          className=\"absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-black bg-white text-black transition hover:bg-[var(--hb-yellow)]\"\n          aria-label=\"Close modal\"\n        >\n          <X className=\"h-4 w-4\" />\n        </button>\n\n        <div className=\"grid min-h-0 overflow-y-auto md:grid-cols-[minmax(0,1fr)_220px]\">\n          <div className=\"space-y-5 p-5 sm:p-7\">\n            <div className=\"max-w-xl pr-10\">\n              {eyebrow ? (\n                <p className=\"mb-2 text-[10px] font-black uppercase tracking-[0.18em] text-black/55\">\n                  {eyebrow}\n                </p>\n              ) : null}\n              <h2 className=\"text-3xl font-black leading-none tracking-tight text-black\">{title}</h2>\n              {description ? <p className=\"mt-3 text-sm leading-6 text-black/70\">{description}</p> : null}\n            </div>\n\n            {children}\n          </div>\n\n          {visual ? (\n            <div className=\"border-t-2 border-black bg-white p-5 md:border-l-2 md:border-t-0\">\n              {visual}\n            </div>\n          ) : null}\n        </div>\n\n        {footer ? (\n          <div className=\"flex flex-col gap-3 border-t-2 border-black bg-white p-4 sm:flex-row sm:justify-end\">\n            {footer}\n          </div>\n        ) : null}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/hardware/hardware-modal.tsx"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "hb-paper-muted": "#f7f4ef",
+      "hb-yellow": "#f6d94a"
+    }
+  },
+  "type": "registry:ui"
+}
